@@ -1,0 +1,379 @@
+@import "tailwindcss";
+
+/*
+ * QuantPulse v2.1 Design System
+ * Clean universal Inter typography + TradingView / Linear / Bloomberg palette:
+ *   Background:   #080C14
+ *   Cards:        #111827
+ *   Accent:       #6366F1 (Indigo)
+ *   Positive:     #10B981
+ *   Negative:     #EF4444
+ *   Uncertainty:  #F59E0B
+ *   Primary text: #F1F5F9
+ */
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Light Palette */
+  --bg-canvas-light: #f6f7fb;
+  --bg-surface-light: #ffffff;
+  --bg-elevated-light: #f1f5f9;
+  --bg-hover-light: #e2e8f0;
+  --border-subtle-light: #e2e8f0;
+  --border-strong-light: #cbd5e1;
+  --ink-primary-light: #0f172a;
+  --ink-secondary-light: #334155;
+  --ink-muted-light: #64748b;
+  --accent-light: #4f46e5;
+  --bull-light: #059669;
+  --bear-light: #dc2626;
+  --warn-light: #d97706;
+  --violet-light: #6366f1;
+
+  /* Dark Palette (User-specified Bloomberg/Linear/TradingView obsidian) */
+  --bg-canvas-dark: #080c14;
+  --bg-surface-dark: #111827;
+  --bg-elevated-dark: #161f30;
+  --bg-hover-dark: #1e293b;
+  --border-subtle-dark: #1f2937;
+  --border-strong-dark: #334155;
+  --ink-primary-dark: #f1f5f9;
+  --ink-secondary-dark: #cbd5e1;
+  --ink-muted-dark: #94a3b8;
+  --accent-dark: #6366f1;
+  --bull-dark: #10b981;
+  --bear-dark: #ef4444;
+  --warn-dark: #f59e0b;
+  --violet-dark: #818cf8;
+
+  /* Semantic tokens */
+  --bg-canvas: var(--bg-canvas-dark);
+  --bg-surface: var(--bg-surface-dark);
+  --bg-elevated: var(--bg-elevated-dark);
+  --bg-hover: var(--bg-hover-dark);
+  --border-subtle: var(--border-subtle-dark);
+  --border-strong: var(--border-strong-dark);
+  --ink-primary: var(--ink-primary-dark);
+  --ink-secondary: var(--ink-secondary-dark);
+  --ink-muted: var(--ink-muted-dark);
+  --accent: var(--accent-dark);
+  --bull: var(--bull-dark);
+  --bear: var(--bear-dark);
+  --warn: var(--warn-dark);
+  --violet: var(--violet-dark);
+
+  @supports (color: light-dark(white, black)) {
+    --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
+    --bg-hover: light-dark(var(--bg-hover-light), var(--bg-hover-dark));
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --ink-primary: light-dark(var(--ink-primary-light), var(--ink-primary-dark));
+    --ink-secondary: light-dark(var(--ink-secondary-light), var(--ink-secondary-dark));
+    --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --bull: light-dark(var(--bull-light), var(--bull-dark));
+    --bear: light-dark(var(--bear-light), var(--bear-dark));
+    --warn: light-dark(var(--warn-light), var(--warn-dark));
+    --violet: light-dark(var(--violet-light), var(--violet-dark));
+  }
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --scrollbar-track: var(--bg-canvas);
+  --scrollbar-thumb: var(--border-strong);
+
+  accent-color: var(--accent);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+@supports not (color: light-dark(white, black)) {
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    --bg-canvas: var(--bg-canvas-light);
+    --bg-surface: var(--bg-surface-light);
+    --bg-elevated: var(--bg-elevated-light);
+    --bg-hover: var(--bg-hover-light);
+    --border-subtle: var(--border-subtle-light);
+    --border-strong: var(--border-strong-light);
+    --ink-primary: var(--ink-primary-light);
+    --ink-secondary: var(--ink-secondary-light);
+    --ink-muted: var(--ink-muted-light);
+    --accent: var(--accent-light);
+    --bull: var(--bull-light);
+    --bear: var(--bear-light);
+    --warn: var(--warn-light);
+    --violet: var(--violet-light);
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  * {
+    scrollbar-width: auto;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Universal clean numeric alignment — same Inter font, zero mismatched monospace */
+.font-mono-num,
+.tabular-nums {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+code,
+pre,
+kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Surface cards — crisp flat Linear-style elevation, zero harsh glow */
+.qp-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
+}
+
+@supports not (content-visibility: auto) {
+  .qp-card {
+    contain: layout style paint;
+  }
+}
+
+.qp-card-static {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+
+.qp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.22rem 0.62rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* Subtle top surface accent (restrained, Bloomberg/Linear feel) */
+.terminal-surface-accent {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 5%, var(--bg-surface)) 0%,
+    var(--bg-surface) 100%
+  );
+}
+
+/* Native <dialog> modals */
+dialog.qp-dialog {
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 0;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  max-width: min(620px, 94vw);
+  width: 100%;
+  margin: auto;
+}
+
+dialog.qp-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.qp-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.qp-dialog::backdrop {
+  background: rgba(8, 12, 20, 0.72);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Accessible sortable tables */
+.qp-table-region {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.qp-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.qp-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--bg-elevated);
+}
+
+.qp-table th {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.65rem 0.75rem;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.qp-table th:has(> button) {
+  padding: 0;
+}
+
+.qp-table th > button {
+  width: 100%;
+  min-height: 36px;
+  padding: 0.65rem 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.qp-table th > button.align-right {
+  justify-content: flex-end;
+}
+
+.qp-table th > button:hover {
+  color: var(--ink-primary);
+}
+
+.qp-table th[aria-sort] > button {
+  color: var(--accent);
+}
+
+.qp-table th > button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.qp-table td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+  vertical-align: middle;
+}
+
+.qp-table tbody tr {
+  transition: background-color 120ms ease;
+}
+
+.qp-table tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+.sr-only-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 220ms ease-out;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2.2s ease-in-out infinite;
+}
+
+/* Clean native <select> styling with crisp non-wrapping caret */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 12px 12px;
+  padding-right: 1.6rem !important;
+  white-space: nowrap;
+}
+
+.qp-chip-strip {
+  scrollbar-width: none;
+}
+.qp-chip-strip::-webkit-scrollbar {
+  display: none;
+}
+
+input[type="range"].qp-range {
+  accent-color: var(--accent);
+  width: 100%;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-pulse-soft {
+    animation: none;
+  }
+}

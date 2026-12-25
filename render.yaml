@@ -1,0 +1,22 @@
+# Render Blueprint for QuantPulse v2.0 (Single Docker Web Service + Persistent Disk or External Postgres)
+services:
+  - type: web
+    name: quantpulse-terminal
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: QUANTPULSE_JWT_SECRET
+        generateValue: true
+      - key: QUANTPULSE_DEBUG
+        value: "false"
+      - key: QUANTPULSE_PREDICTION_CACHE_TTL
+        value: "21600"
+      - key: QUANTPULSE_RATE_LIMIT_ANALYZE_PER_MIN
+        value: "12"
+      - key: QUANTPULSE_CORS_ORIGINS
+        value: "https://quantpulse-terminal.onrender.com"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false

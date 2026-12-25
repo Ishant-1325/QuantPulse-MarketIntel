@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QuantPulse Tear Sheet — TCS.NS</title>
+<style>
+  :root { --ink: #0f172a; --muted: #475569; --line: #cbd5e1; --bg: #ffffff; --panel: #f8fafc; --bull: #059669; --bear: #e11d48; --accent: #0284c7; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); margin: 0; padding: 32px; line-height: 1.45; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid var(--ink); padding-bottom: 14px; margin-bottom: 24px; }
+  h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+  h2 { margin: 28px 0 10px; font-size: 16px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .subtitle { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #e0f2fe; color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .card .k { font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+  .card .v { font-size: 20px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .bull { color: var(--bull); }
+  .bear { color: var(--bear); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { background: var(--panel); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  td.num, th.num { text-align: right; }
+  .note { margin-top: 28px; padding: 12px 14px; background: #fefce8; border: 1px solid #fde047; border-radius: 6px; font-size: 12px; color: #713f12; }
+  @media print { body { padding: 14px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <span class="badge">QUANTPULSE INSTITUTIONAL RESEARCH MEMO</span>
+      <h1>TCS.NS · TATA CONSULTANCY SERV LT</h1>
+      <div class="subtitle">Technology · NSE / India · Data: 2021-12-22 → 2026-12-22 (1236 trading days)</div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:26px;font-weight:800;font-variant-numeric:tabular-nums">₹2,533.00</div>
+      <div class="subtitle bull">+0.77% 1D · Generated 2026-12-22 12:49 UTC</div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card"><div class="k">Live Signal</div><div class="v" style="font-size:15px">BEARISH / AVOID</div></div>
+    <div class="card"><div class="k">Calibrated P(UP)</div><div class="v">42.1%</div></div>
+    <div class="card"><div class="k">Conformal Set</div><div class="v" style="font-size:16px">{DOWN}</div></div>
+    <div class="card"><div class="k">QuantPulse Score</div><div class="v">25 / 100</div></div>
+    <div class="card"><div class="k">HMM Market Regime</div><div class="v" style="font-size:15px">Bear / High-Vol</div></div>
+    <div class="card"><div class="k">OOS Ensemble ROC-AUC</div><div class="v">0.5180</div></div>
+    <div class="card"><div class="k">Strategy Sharpe / DSR</div><div class="v">0.26 / 0.28</div></div>
+    <div class="card"><div class="k">Max DD vs Buy &amp; Hold</div><div class="v">-3.0% vs -53.4%</div></div>
+  </div>
+
+  <h2>1. Purged Walk-Forward Model Zoo Leaderboard (671 OOS Samples)</h2>
+  <p class="subtitle">Labeling: triple_barrier · Horizon: 5 trading days · PT/SL: 1.5σ / 1.5σ · Embargo: 5 bars · Features: 62 stationary causal features</p>
+  <table>
+    <thead><tr><th>Model</th><th>Family</th><th class="num">ROC-AUC</th><th class="num">Bal. Acc</th><th class="num">MCC</th><th class="num">Brier</th><th class="num">ECE</th></tr></thead>
+    <tbody><tr><td>LightGBM</td><td>GBDT</td><td class='num'>0.5297</td><td class='num'>50.9%</td><td class='num'>0.020</td><td class='num'>0.2962</td><td class='num'>0.1972</td></tr>
+<tr><td>CatBoost</td><td>GBDT</td><td class='num'>0.5265</td><td class='num'>50.4%</td><td class='num'>0.009</td><td class='num'>0.2841</td><td class='num'>0.1727</td></tr>
+<tr><td>XGBoost</td><td>GBDT</td><td class='num'>0.5198</td><td class='num'>50.4%</td><td class='num'>0.008</td><td class='num'>0.2910</td><td class='num'>0.1840</td></tr>
+<tr><td>QuantPulse Ensemble</td><td>Calibrated Ensemble</td><td class='num'>0.5180</td><td class='num'>51.1%</td><td class='num'>0.022</td><td class='num'>0.2577</td><td class='num'>0.0792</td></tr>
+<tr><td>Random Forest (Legacy+)</td><td>Bagging</td><td class='num'>0.5149</td><td class='num'>51.6%</td><td class='num'>0.035</td><td class='num'>0.2710</td><td class='num'>0.1381</td></tr>
+<tr><td>Logistic (L2)</td><td>Linear</td><td class='num'>0.4858</td><td class='num'>46.6%</td><td class='num'>-0.067</td><td class='num'>0.3292</td><td class='num'>0.2675</td></tr>
+<tr><td>Majority Baseline</td><td>Baseline</td><td class='num'>0.5000</td><td class='num'>50.0%</td><td class='num'>0.000</td><td class='num'>0.2611</td><td class='num'>0.1214</td></tr>
+<tr><td>SMA-14/50 Rule</td><td>Rule-Based</td><td class='num'>0.4976</td><td class='num'>49.8%</td><td class='num'>-0.005</td><td class='num'>0.2614</td><td class='num'>0.1073</td></tr></tbody>
+  </table>
+
+  <h2>2. Out-of-Sample Strategy Backtest (Friction: 12.0 bps one-way)</h2>
+  <table>
+    <thead><tr><th>Strategy</th><th class="num">Total Ret</th><th class="num">CAGR</th><th class="num">Sharpe</th><th class="num">Sortino</th><th class="num">Max DD</th><th class="num">VaR 95%</th><th class="num">DSR</th></tr></thead>
+    <tbody><tr><td><strong>QuantPulse (Meta + ACI)</strong></td><td class='num'>+2.07%</td><td class='num'>+0.77%</td><td class='num'>0.264</td><td class='num'>0.162</td><td class='num'>-3.04%</td><td class='num'>-0.08%</td><td class='num'>0.276</td></tr>
+<tr><td><strong>Primary Ensemble (Raw)</strong></td><td class='num'>-2.61%</td><td class='num'>-0.99%</td><td class='num'>-0.018</td><td class='num'>-0.018</td><td class='num'>-23.24%</td><td class='num'>-1.25%</td><td class='num'>0.148</td></tr>
+<tr><td><strong>SMA-20/50 Crossover</strong></td><td class='num'>-13.33%</td><td class='num'>-5.23%</td><td class='num'>-0.296</td><td class='num'>-0.278</td><td class='num'>-33.57%</td><td class='num'>-1.43%</td><td class='num'>0.316</td></tr>
+<tr><td><strong>Buy &amp; Hold</strong></td><td class='num'>-25.97%</td><td class='num'>-10.68%</td><td class='num'>-0.328</td><td class='num'>-0.491</td><td class='num'>-53.39%</td><td class='num'>-2.45%</td><td class='num'>0.297</td></tr></tbody>
+  </table>
+
+  <h2>3. Adaptive Conformal Inference (ACI) Diagnostics</h2>
+  <div class="grid">
+    <div class="card"><div class="k">Target Coverage</div><div class="v">75.0%</div></div>
+    <div class="card"><div class="k">Empirical Coverage</div><div class="v">74.5%</div></div>
+    <div class="card"><div class="k">Singleton Accuracy</div><div class="v">53.8%</div></div>
+    <div class="card"><div class="k">Abstention Rate</div><div class="v">47.5%</div></div>
+  </div>
+
+  <h2>4. Explainable AI — Local Driver Attribution (SHAP TreeExplainer)</h2>
+  <table>
+    <thead><tr><th>Feature</th><th>Domain Group</th><th class="num">Latest Value</th><th class="num">SHAP Contribution</th></tr></thead>
+    <tbody><tr><td>Yang-Zhang Vol (63D)</td><td>Volatility</td><td class='num'>0.3273</td><td class='num bear'>-0.34061</td></tr>
+<tr><td>VIX Level Z-Score (60)</td><td>Cross-Asset</td><td class='num'>-1.4075</td><td class='num bear'>-0.23616</td></tr>
+<tr><td>Index Correlation (60D)</td><td>Cross-Asset</td><td class='num'>0.3454</td><td class='num bear'>-0.23038</td></tr>
+<tr><td>Money Flow Index (14)</td><td>Volume &amp; Flow</td><td class='num'>63.2071</td><td class='num bull'>+0.16204</td></tr>
+<tr><td>SMA 50/200 Spread %</td><td>Momentum &amp; Trend</td><td class='num'>0.0641</td><td class='num bear'>-0.13556</td></tr>
+<tr><td>Trend Linearity R² (20)</td><td>Momentum &amp; Trend</td><td class='num'>0.0210</td><td class='num bear'>-0.12261</td></tr>
+<tr><td>Rolling Beta (60D)</td><td>Cross-Asset</td><td class='num'>0.7055</td><td class='num bear'>-0.10369</td></tr>
+<tr><td>ADX Trend Strength (14)</td><td>Momentum &amp; Trend</td><td class='num'>20.2928</td><td class='num bear'>-0.09873</td></tr>
+<tr><td>Garman-Klass Vol (21D)</td><td>Volatility</td><td class='num'>0.2775</td><td class='num bull'>+0.08521</td></tr>
+<tr><td>Amihud Illiquidity Z60</td><td>Volume &amp; Flow</td><td class='num'>1.0218</td><td class='num bear'>-0.08301</td></tr></tbody>
+  </table>
+
+  <div class="note">
+    <strong>Educational Research Disclaimer:</strong> QuantPulse is an educational quantitative research platform. Predictions, backtests, and probability scores are statistical estimates — NOT financial advice.
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+services:
+  quantpulse:
+    build: .
+    container_name: quantpulse-terminal
+    ports:
+      - "8000:8000"
+    environment:
+      - QUANTPULSE_JWT_SECRET=${QUANTPULSE_JWT_SECRET:-change-me-in-production}
+      - QUANTPULSE_CACHE_TTL=14400
+      - QUANTPULSE_META_TTL=86400
+    volumes:
+      - quantpulse_data:/app/data_cache
+    restart: unless-stopped
+
+volumes:
+  quantpulse_data:
